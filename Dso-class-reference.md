@@ -1,30 +1,32 @@
-_class_ pyongc.ongc.**Dso**(_name, returnDup=False_)
+_class_ pyongc.ongc.**Dso**(_name_, _returnDup=False_)
 
 Defines a single Deep Sky Object from ONGC database.
+
+Parameters:
+* string **name** - identifier of the NGC or IC object
+* bool **returnDup** (_opt_) - if True don't resolve a Dup object to its main object
 
 A DSO object represents a single row from OpenNGC database, which corresponds to a Deep Sky Object from NGC or IC catalogs.
 
 The class provides the following methods to access object data:
-* \_\_init\_\_: Object constructor.
-* \_\_str\_\_: Returns basic data of the object as a formatted string.
-* getConstellation: Returns the constellation where the object is located.
-* getCoords: Returns the coordinates of the object in J2000 Epoch.
-* getCStarData: Returns data about central star of planetary nebulaes.
-* getDec: Returns the Declination in J2000 Epoch.
-* getDimensions: Returns object axes dimensions and position angle.
-* getHubble: Returns the Hubble classification of the galaxy.
-* getId: Returns the database Id of the object.
-* getIdentifiers: Returns the alternative identifiers of the object.
-* getMagnitudes: Returns the magnitudes of the object.
-* getName: Returns the main identifier of the object.
-* getNotes: Returns notes from NED and from ONGC author.
-* getSurfaceBrightness: Returns the surface brightness value of the galaxy.
-* getType: Returns the type of the object.
-* getRA: Returns the Right Ascension in J2000 Epoch.
-* xephemFormat: Returns object data in Xephem format.
+* [getConstellation](getconstellation): Returns the constellation where the object is located.
+* [getCoords](getcoords): Returns the coordinates of the object in J2000 Epoch.
+* [getCStarData](getcstardata): Returns data about central star of planetary nebulaes.
+* [getDec](getdec): Returns the Declination in J2000 Epoch.
+* [getDimensions](getdimensions): Returns object axes dimensions and position angle.
+* [getHubble](gethubble): Returns the Hubble classification of the galaxy.
+* [getId](getid): Returns the database Id of the object.
+* [getIdentifiers](getidentifiers): Returns the alternative identifiers of the object.
+* [getMagnitudes](getmagnitudes): Returns the magnitudes of the object.
+* [getName](getname): Returns the main identifier of the object.
+* [getNotes](getnotes): Returns notes from NED and from ONGC author.
+* [getSurfaceBrightness](getsurfacebrightness): Returns the surface brightness value of the galaxy.
+* [getType](gettype): Returns the type of the object.
+* [getRA](getra): Returns the Right Ascension in J2000 Epoch.
+* [xephemFormat](xephemformat): Returns object data in Xephem format.
 
-### Methods description
-**getCStarData()**
+## Methods description
+### getCStarData()
 
 Returns data about central star of planetary nebulaes.
 
@@ -44,7 +46,7 @@ If the object is not a PN it returns all None values:
 
 ***
 
-**getConstellation()**
+### getConstellation()
 
 Returns the constellation where the object is located.
 
@@ -56,7 +58,7 @@ Returns the constellation where the object is located.
 
 ***
 
-**getCoords()**
+### getCoords()
 
 Returns the coordinates of the object in J2000 Epoch.
 
@@ -70,7 +72,7 @@ The value is espressed as a tuple of tuples with numerical values expressed as i
 
 ***
 
-**getDec()**
+### getDec()
 
 Returns the Declination in J2000 Epoch.
 
@@ -82,7 +84,7 @@ Returns the Declination in J2000 Epoch.
 
 ***
 
-**getDimensions()**
+### getDimensions()
 
 Returns a tuple with object axes dimensions (float) and position angle (int).
 
@@ -96,7 +98,7 @@ Where values are not available a None type is returned.
 
 ***
 
-**getHubble()**
+### getHubble()
 
 Returns the Hubble classification of the object.
 
@@ -108,7 +110,7 @@ Returns the Hubble classification of the object.
 
 ***
 
-**getId()**
+### getId()
 
 Returns the database Id of the object.
 
@@ -120,7 +122,7 @@ Returns the database Id of the object.
 
 ***
 
-**getIdentifiers()**
+### getIdentifiers()
 
 Returns a tuple of alternative identifiers of the object.
 
@@ -134,7 +136,7 @@ If a field is empty a None type is returned:
 
 ***
 
-**getMagnitudes()**
+### getMagnitudes()
 
 Returns the magnitudes of the object as a tuple of floats.
 
@@ -148,7 +150,7 @@ Where values are not available a None type is returned:
 
 ***
 
-**getName()**
+### getName()
 
 Returns the main identifier of the object.
 
@@ -160,7 +162,7 @@ Returns the main identifier of the object.
 
 ***
 
-**getNotes()**
+### getNotes()
 
 Returns notes from NED and from ONGC author.
 
@@ -172,7 +174,7 @@ Returns notes from NED and from ONGC author.
 
 ***
 
-**getRA()**
+### getRA()
 
 Returns the Right Ascension in J2000 Epoch.
 
@@ -184,7 +186,7 @@ Returns the Right Ascension in J2000 Epoch.
 
 ***
 
-**getSurfaceBrightness()**
+### getSurfaceBrightness()
 
 Returns the surface brightness value of the object.
 
@@ -196,7 +198,7 @@ Returns the surface brightness value of the object.
 
 ***
 
-**getType()**
+### getType()
 
 Returns the type of the object.
 
@@ -208,7 +210,7 @@ Returns the type of the object.
 
 ***
 
-**xephemFormat()**
+### xephemFormat()
 
 Returns object data in Xephem format.
 
