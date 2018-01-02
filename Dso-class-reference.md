@@ -9,21 +9,21 @@ Parameters:
 A DSO object represents a single row from OpenNGC database, which corresponds to a Deep Sky Object from NGC or IC catalogs.
 
 The class provides the following methods to access object data:
-* [getConstellation](getconstellation): Returns the constellation where the object is located.
-* [getCoords](getcoords): Returns the coordinates of the object in J2000 Epoch.
-* [getCStarData](getcstardata): Returns data about central star of planetary nebulaes.
-* [getDec](getdec): Returns the Declination in J2000 Epoch.
-* [getDimensions](getdimensions): Returns object axes dimensions and position angle.
-* [getHubble](gethubble): Returns the Hubble classification of the galaxy.
-* [getId](getid): Returns the database Id of the object.
-* [getIdentifiers](getidentifiers): Returns the alternative identifiers of the object.
-* [getMagnitudes](getmagnitudes): Returns the magnitudes of the object.
-* [getName](getname): Returns the main identifier of the object.
-* [getNotes](getnotes): Returns notes from NED and from ONGC author.
-* [getSurfaceBrightness](getsurfacebrightness): Returns the surface brightness value of the galaxy.
-* [getType](gettype): Returns the type of the object.
-* [getRA](getra): Returns the Right Ascension in J2000 Epoch.
-* [xephemFormat](xephemformat): Returns object data in Xephem format.
+* [getConstellation](#getconstellation): Returns the constellation where the object is located.
+* [getCoords](#getcoords): Returns the coordinates of the object in J2000 Epoch.
+* [getCStarData](#getcstardata): Returns data about central star of planetary nebulaes.
+* [getDec](#getdec): Returns the Declination in J2000 Epoch.
+* [getDimensions](#getdimensions): Returns object axes dimensions and position angle.
+* [getHubble](#gethubble): Returns the Hubble classification of the galaxy.
+* [getId](#getid): Returns the database Id of the object.
+* [getIdentifiers](#getidentifiers): Returns the alternative identifiers of the object.
+* [getMagnitudes](#getmagnitudes): Returns the magnitudes of the object.
+* [getName](#getname): Returns the main identifier of the object.
+* [getNotes](#getnotes): Returns notes from NED and from ONGC author.
+* [getSurfaceBrightness](#getsurfacebrightness): Returns the surface brightness value of the galaxy.
+* [getType](#gettype): Returns the type of the object.
+* [getRA](#getra): Returns the Right Ascension in J2000 Epoch.
+* [xephemFormat](#xephemformat): Returns object data in Xephem format.
 
 ## Methods description
 ### getCStarData()
