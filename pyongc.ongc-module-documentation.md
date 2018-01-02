@@ -1,7 +1,7 @@
 The **pyongc.ongc** module provides the base class and methods to access OpenNGC database.
 
 ### Classes provided:
-* _Dso_: the main class which describe a single row (object) from OpenNGC database.
+* [_Dso_](Dso-class-reference): the main class which describe a single row (object) from OpenNGC database.
 
 ### Methods provided:
 * _getNeighbors_: Find all neighbors of a object within a user selected range.
