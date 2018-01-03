@@ -5,10 +5,10 @@ The **pyongc.ongc** module provides the base class and methods to access OpenNGC
 
 ### Methods:
 * [_getNeighbors_](#ongcgetneighborsobj-separation-filterall): Find all neighbors of a object within a user selected range.
-* _getSeparation_: Calculate the apparent angular separation between two objects.
-* _listObjects_: Query DB for DSObjects with specific parameters.
-* _printDetails_: Prints a detailed description of the object in a formatted output.
-* _searchAltId_: Search a object in the database using an alternative identifier.
+* [_getSeparation_](#ongcgetseparationobj1-obj2-styleraw): Calculate the apparent angular separation between two objects.
+* [_listObjects_](#ongclistobjectskwargs): Query DB for DSObjects with specific parameters.
+* [_printDetails_](#ongcprintdetailsdso): Prints a detailed description of the object in a formatted output.
+* [_searchAltId_](#ongcsearchaltidname): Search a object in the database using an alternative identifier.
 
 ## Methods description
 ### ongc.**getNeighbors**(_obj_, _separation_, _filter='all'_)
