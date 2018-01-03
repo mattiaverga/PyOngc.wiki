@@ -2,9 +2,9 @@ _class_ pyongc.ongc.**Dso**(_name_, _returnDup=False_)
 
 Defines a single Deep Sky Object from ONGC database.
 
-Parameters:
-* string **name** - identifier of the NGC or IC object
-* bool **returnDup** (_opt_) - if True don't resolve a Dup object to its main object
+**Parameters:**
+* **name** (_string_)- identifier of the NGC or IC object
+* **returnDup** (_bool - opt_) - if True don't resolve a Dup object to its main object
 
 A DSO object represents a single row from OpenNGC database, which corresponds to a Deep Sky Object from NGC or IC catalogs.
 
