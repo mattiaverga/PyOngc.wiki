@@ -13,7 +13,7 @@ The data is based on OpenNGC database
 
 ## Usage of python script
 
-        $ ongcbrowse --details NGC7000
+        $ ongcbrowse -n NGC7000 --details
         +-----------------------------------------------------------------------------+
         | Id: 13055     Name: NGC7000           Type: HII Ionized region              |
         | R.A.: 20:59:17.14      Dec.: +44:31:43.6      Constellation: Cyg            |
