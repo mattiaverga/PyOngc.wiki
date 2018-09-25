@@ -62,14 +62,14 @@ Returns the constellation where the object is located.
 
 Returns the coordinates of the object in J2000 Epoch as numpy array.
 
-**Returns:** array(\[[HH., MM., SS.ss\],\[DD., MM., SS.ss\]])
+**Returns:** array(`[[HH., MM., SS.ss],[DD., MM., SS.ss]]`)
 
 The value is espressed as a tuple of tuples with numerical values expressed as int or float:
 
     >>> s = Dso("ngc1")
     >>> s.getCoords()
-    array(\[[ 0.  ,  7.  , 15.84],
-           [27.  , 42.  , 29.1 \]])
+    array([[ 0.  ,  7.  , 15.84],
+           [27.  , 42.  , 29.1 ]])
 
 ***
 
