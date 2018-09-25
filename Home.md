@@ -9,7 +9,8 @@ The data is based on OpenNGC database
         >>> from pyongc import ongc
         >>> DSOobject = ongc.Dso("NGC7000")
         >>> DSOobject.getCoords()
-        ((20, 59, 17.14), ('+', 44, 31, 43.6))
+        array([[20.  , 59.  , 17.14],
+               [44.  , 31.  , 43.6 ]])
 
 ## Usage of python script
 
