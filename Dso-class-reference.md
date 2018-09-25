@@ -4,15 +4,15 @@ Defines a single Deep Sky Object from ONGC database.
 
 **Parameters:**
 * **name** (_string_)- identifier of the NGC or IC object
-* **returnDup** (_bool - opt_) - if True don't resolve a Dup object to its main object
+* **returnDup** (_bool - opt_) - if True, Dup objects are not resolved to the correspondent main object
 
 A DSO object represents a single row from OpenNGC database, which corresponds to a Deep Sky Object from NGC or IC catalogs.
 
 The class provides the following methods to access object data:
 * [_getConstellation_](#getconstellation): Returns the constellation where the object is located.
-* [_getCoords_](#getcoords): Returns the coordinates of the object in J2000 Epoch.
+* [_getCoords_](#getcoords): Returns the coordinates of the object in J2000 Epoch as numpy array.
 * [_getCStarData_](#getcstardata): Returns data about central star of planetary nebulaes.
-* [_getDec_](#getdec): Returns the Declination in J2000 Epoch.
+* [_getDec_](#getdec): Returns the Declination in J2000 Epoch in string format.
 * [_getDimensions_](#getdimensions): Returns object axes dimensions and position angle.
 * [_getHubble_](#gethubble): Returns the Hubble classification of the galaxy.
 * [_getId_](#getid): Returns the database Id of the object.
@@ -22,7 +22,7 @@ The class provides the following methods to access object data:
 * [_getNotes_](#getnotes): Returns notes from NED and from ONGC author.
 * [_getSurfaceBrightness_](#getsurfacebrightness): Returns the surface brightness value of the galaxy.
 * [_getType_](#gettype): Returns the type of the object.
-* [_getRA_](#getra): Returns the Right Ascension in J2000 Epoch.
+* [_getRA_](#getra): Returns the Right Ascension in J2000 Epoch in string format.
 * [_xephemFormat_](#xephemformat): Returns object data in Xephem format.
 
 ## Methods description
@@ -60,27 +60,32 @@ Returns the constellation where the object is located.
 
 ### getCoords()
 
-Returns the coordinates of the object in J2000 Epoch.
+Returns the coordinates of the object in J2000 Epoch as numpy array.
 
-**Returns:** ((HH,MM,SS.SS),(+/-,DD,MM,SS.SS))
+**Returns:** array(\[[HH., MM., SS.ss\],\[DD., MM., SS.ss\]])
 
 The value is espressed as a tuple of tuples with numerical values expressed as int or float:
 
     >>> s = Dso("ngc1")
     >>> s.getCoords()
-    ((0, 7, 15.84), ('+', 27, 42, 29.1))
+    array(\[[ 0.  ,  7.  , 15.84],
+           [27.  , 42.  , 29.1 \]])
 
 ***
 
 ### getDec()
 
-Returns the Declination in J2000 Epoch.
+Returns the Declination in J2000 Epoch in string format.
 
 **Returns:** '+/-DD:MM:SS.SS'
 
     >>> s = Dso("ngc1")
     >>> s.getDec()
     '+27:42:29.1'
+    
+    >>> s = Dso("ngc6991")
+    >>> s.getDec()
+    'N/A'
 
 ***
 
@@ -176,13 +181,17 @@ Returns notes from NED and from ONGC author.
 
 ### getRA()
 
-Returns the Right Ascension in J2000 Epoch.
+Returns the Right Ascension in J2000 Epoch in string format.
 
 **Returns:** ‘HH:MM:SS.SS’
 
     >>> s = Dso("ngc1")
     >>> s.getRA()
     '00:07:15.84'
+    
+    >>> s = Dso("ngc6991")
+    >>> s.getRA()
+    'N/A'
 
 ***
 
