@@ -4,25 +4,26 @@ The **pyongc.ongc** module provides the base class and methods to access OpenNGC
 * [_Dso_](Dso-class-reference): the main class which describe a single row (object) from OpenNGC database.
 
 ### Methods:
-* [_getNeighbors_](#ongcgetneighborsobj-separation-filterall): Find all neighbors of a object within a user selected range.
+* [_getNeighbors_](#ongcgetneighborsobj-separation-catalogall): Find all neighbors of a object within a user selected range.
 * [_getSeparation_](#ongcgetseparationobj1-obj2-styleraw): Calculate the apparent angular separation between two objects.
 * [_listObjects_](#ongclistobjectskwargs): Query DB for DSObjects with specific parameters.
+* [_nearby_](#ongcnearbycoords_string-separation60-catalogall): Search for objects around given coordinates.
 * [_printDetails_](#ongcprintdetailsdso): Prints a detailed description of the object in a formatted output.
 * [_searchAltId_](#ongcsearchaltidname): Search a object in the database using an alternative identifier.
 
 ## Methods description
-### ongc.**getNeighbors**(_obj_, _separation_, _filter='all'_)
+### ongc.**getNeighbors**(_obj_, _separation_, _catalog='all'_)
 
 Find all neighbors of a object within a user selected range.
 
 **Parameters:**
 * **object** - a Dso object or a string which identifies the object
 * **separation** (_float_) - maximum distance from the object expressed in arcmin
-* **filter** (_string - optional_) - filter for “NGC” or “IC” objects; default is 'all'
+* **catalog** (_string - optional_) - filter for “NGC” or “IC” objects; default is 'all'
 
 **Returns:** list of Dso objects within limits ordered by distance [(Dso,separation),]
 
-This function is used to find all objects within a specified range from a given object. It requires an object as the starting point of the search (either a string containing the name or a Dso type) and a search radius expressed in arcmins. Be aware that this can be quite slow as it computes separation for nearly every object in the database! It returns a list of of tuples with the Dso objects found in range and its distance, or an empty list  if no object is found:
+This function is used to find all objects within a specified range from a given object. It requires an object as the starting point of the search (either a string containing the name or a Dso type) and a search radius expressed in arcmins. The maximum allowed search radius is 600 arcmin (10 degrees). It returns a list of of tuples with the Dso objects found in range and its distance, or an empty list  if no object is found:
 
     >>> s1 = Dso("ngc521")
     >>> getNeighbors(s1, 15) #doctest: +ELLIPSIS
@@ -45,7 +46,7 @@ Finds the apparent angular separation between two objects.
 **Parameters:**
 * **obj1** - first Dso object or string identifier
 * **obj2** - second Dso object or string identifier
-* **style** (_string - opt_) - use 'text' to return a string with degrees, minutes and seconds
+* **style** (_string - opt_) - use 'text' to return a string with degrees, minutes and seconds; default is 'raw'
 
 **Returns:**
 * if `style='raw'`: (angular separation (_float_), difference in A.R (_float_), difference in Dec (_float_))
@@ -82,11 +83,12 @@ Query the database for DSObjects with specific parameters.
 **Parameters:**
 * **catalog** (_string - opt_) - filter for catalog. [NGC|IC|M]
 * **type** (_string - opt_) - filter for object type. See OpenNGC types list.
-* **constellation** (_string - opt_) - filter for constellation (three letter latin form - e.g. “And”)
+* **constellation** (_string - opt_) - filter for constellation (three letters latin form - e.g. “And”)
 * **minSize** (_float - opt_) - filter for objects with MajAx >= minSize(arcmin)
 * **maxSize** (_float - opt_) - filter for objects with  MajAx < maxSize(arcmin) OR MajAx not available
 * **upToBMag** (_float - opt_) - filter for objects with B-Mag brighter than value
 * **upToVMag** (_float - opt_) - filter for objects with V-Mag brighter than value
+* **withname** (_bool - opt_) - filter for objects with common names
 
 **Returns:** [Dso,]
 
@@ -106,7 +108,7 @@ Duplicated objects are not resolved to main objects:
 
     >>> objectList = listObjects(type="Dup")
     >>> print(objectList[0])
-    Name: IC0011        Type: Duplicated record               Constellation: Cas
+    IC0011, Duplicated record in Cas
 
 The _maxSize_ filter will include objects with no size recorded in database:
 
@@ -115,6 +117,32 @@ The _maxSize_ filter will include objects with no size recorded in database:
     2015
 
 ***
+
+### ongc.nearby(_coords_string_, _separation=60_, _catalog='all'_)
+
+Search for objects around given coordinates.
+
+**Parameters:**
+* **string_coords** (_string _) - A.R. and Dec of the center of search
+* **separation** (_int_) - search radius expressed in arcmin; default 60
+* **catalog** (_string - optional_) - filter for “NGC” or “IC” objects; default is 'all'
+
+**Returns:** list of Dso objects within limits ordered by distance [(Dso,separation),]
+
+Returns all objects around a point expressed by the coords parameter and within a search radius expressed by the separation parameter. Coordinates must be Right Ascension and Declination expressed as a string in the form "HH:MM:SS.ss +/-DD:MM:SS.s".
+
+The maximum allowed search radius is 600 arcmin (10 degrees) and default value is 60.
+
+It returns a list of of tuples with the Dso objects found in range and its distance, or an empty list if no object is found:
+
+    >>> nearby('11:08:44 -00:09:01.3') #doctest: +ELLIPSIS
+    [(<__main__.Dso object at 0x...>, 0.1799936868460791), (<__main__.Dso object at 0x...>, 0.7398295985600021), (<__main__.Dso object at 0x...>, 0.9810037613087355)]
+
+The optional "catalog" parameter can be used to filter the search to only NGC or IC objects:
+
+    >>> nearby('11:08:44 -00:09:01.3', separation=60, catalog='NGC') #doctest: +ELLIPSIS
+    [(<__main__.Dso object at 0x...>, 0.7398295985600021)]
+
 
 ### ongc.printDetails(_dso_)
 
